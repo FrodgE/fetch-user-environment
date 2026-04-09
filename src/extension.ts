@@ -279,6 +279,9 @@ class FetchEnvironment {
             if (unconfirmed) {
                 // Complain
                 console.error('Specified remote extension path "' + this._remoteExtensionPath + '" does not exist');
+                if (!prompt) {
+                    return;
+                }
                 let pathAgainOption = {title: 'Try Again'};
                 let pathReenterOption = {title: 'Reenter Path'};
                 let pathIgnoreOption = {title: 'Ignore', isCloseAffordance: true};
@@ -377,6 +380,9 @@ class FetchEnvironment {
             if (unconfirmed) {
                 // Complain
                 console.error('"settings.json" does not exist in specified remote settings path "' + this._remoteSettingsPath + '"');
+                if (!prompt) {
+                    return;
+                }
                 let pathAgainOption = {title: 'Try Again'};
                 let pathReenterOption = {title: 'Reenter Path'};
                 let pathIgnoreOption = {title: 'Ignore', isCloseAffordance: true};
@@ -410,6 +416,9 @@ class FetchEnvironment {
             if (unconfirmed) {
                 // Complain
                 console.error('Default settings file "' + this._remoteDefaultSettingsFilename + '" does not exist in specified remote settings path "' + this._remoteSettingsPath + '"');
+                if (!prompt) {
+                    return;
+                }
                 let defSetAgainOption = {title: 'Try Again'};
                 let defSetReenterOption = {title: 'Reenter Filename'};
                 let defSetIgnoreOption = {title: 'Ignore', isCloseAffordance: true};
